@@ -20,7 +20,7 @@ from networksecurity.utils.main_utils.utils import save_numpy_array_data,save_ob
 
 class DataTransformation:
     def __init__(self,data_validation_artifact:DataValidationArtifact,
-                data_transformation_config:DataTransformationConfig):
+                 data_transformation_config:DataTransformationConfig):
         try:
             self.data_validation_artifact:DataValidationArtifact=data_validation_artifact
             self.data_transformation_config:DataTransformationConfig=data_transformation_config

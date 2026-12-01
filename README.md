@@ -217,6 +217,7 @@ The IAM configuration grants permissions for:
 
 - 1. AmazonEC2ContainerRegistryFullAccess
 - 2. AmazonEC2FullAccess
+- 3. AdministratorAccess
 
 - EC2 to pull images from ECR
 - EC2 to access model artifacts stored in S3
@@ -381,7 +382,25 @@ export AWS_ACCESS_KEY_ID=<AWS_ACCESS_KEY_ID>
 export AWS_SECRET_ACCESS_KEY=<AWS_SECRET_ACCESS_KEY>
 
 ```
+## Aritfacts model push to S3
+**1. Login to AWS console.**
 
+**2. Create IAM user for deployment**
+- pilicy -> AdministratorAccess
+- In local terminal 
+```bash
+aws configure
+```
+- Asks for AWS Access Key ID
+- AWS Secret Access Key
+- Default Region
+
+```bash
+aws s3api create-bucket --bucket networksecurity-272698320701 --region eu-north-1 --create-bucket-configuration LocationConstraint=eu-north-1
+```
+```bash
+uvicorn app:app --reload
+```
 ## **AWS-CICD-Deployment-with-Github-Actions**
 
 **1. Login to AWS console.**
@@ -453,11 +472,11 @@ AWS_ACCESS_KEY_ID=
 
 AWS_SECRET_ACCESS_KEY=
 
-AWS_REGION = us-east-1
+AWS_REGION= us-east-1
 
-AWS_ECR_LOGIN_URI = demo>>  566373416292.dkr.ecr.ap-south-1.amazonaws.com
+AWS_ECR_LOGIN_URI= demo>>  566373416292.dkr.ecr.ap-south-1.amazonaws.com
 
-ECR_REPOSITORY_NAME = kidney
+ECR_REPOSITORY_NAME= network
 ```
 
 

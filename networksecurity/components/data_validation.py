@@ -8,10 +8,9 @@ import pandas as pd
 import os,sys
 from networksecurity.utils.main_utils.utils import read_yaml_file,write_yaml_file
 
-
 class DataValidation:
     def __init__(self,data_ingestion_artifact:DataIngestionArtifact,
-                data_validation_config:DataValidationConfig):
+                 data_validation_config:DataValidationConfig):
         
         try:
             self.data_ingestion_artifact=data_ingestion_artifact
